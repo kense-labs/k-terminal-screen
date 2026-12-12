@@ -1,9 +1,22 @@
 # k-terminal-screen
 
-**规划中 · Planned** · K1241 · P1 · [MIT](LICENSE)
+K1241 · 屏幕缓冲 · **实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的屏幕缓冲库，属于「用户界面 / 终端界面」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+1–120 列、1–40 行的屏幕。复用固定版本纯 K Unicode 16 宽度数据，单次接受一个正宽度标量、方向键或 SGR 左键按下。宽字符占两个格子，窗口缩小时清理被截断字符。帧边界由调用者提供，不支持组合字簇、自动换行和全套终端控制。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/terminal.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 使用与验证
 
-This is a proposed K library. No runtime or release is available yet.
+在消费项目运行 `k add kense-labs/k-terminal-screen` 和 `k lock`，然后在源码中使用 `import terminal_screen;`。
+
+[实现](terminal_screen.k) · [端到端示例](tests/e2e.k) · [验证记录与反例](verification/README.md)
+
+~~~sh
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+~~~
+
+1–6 列单行，位置 0–7，ASCII、汉字、截断转义、截断 UTF-8 和多字符五类输入。逐格对照码点和延续标记，拒绝时检查空格和光标。窗口调整、鼠标和覆盖延续格见端到端。
+
+[设计](DESIGN.md)、[接口草案](API.md)和[验收规划](ACCEPTANCE.md)保留立项时的约定。已验证边界以当前证据为准。
